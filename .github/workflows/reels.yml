@@ -1,0 +1,36 @@
+name: 🧠 Dark Wisdom Shorts
+
+on:
+  schedule:
+    - cron: '0 12 * * *'
+    - cron: '0 15 * * *'
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: 📦 System dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y ffmpeg fonts-dejavu-core
+
+      - name: 📦 Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: 🎬 Generate & Upload Short
+        run: python main.py
